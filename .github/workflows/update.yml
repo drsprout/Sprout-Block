@@ -1,0 +1,46 @@
+name: Update lists
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # GitHub's fastest; runs can start late when it is busy
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['rules/**', 'updater.mjs', '.github/workflows/update.yml']
+
+permissions:
+  contents: write
+
+concurrency: update-lists
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # Remembers which downloads we already have, so unchanged lists are not fetched again
+      - uses: actions/cache/restore@v6
+        with:
+          path: etags.json
+          key: etags-none
+          restore-keys: etags-
+
+      - name: Check for changes
+        run: node updater.mjs --once || echo "::warning::A source failed, its last good rules were kept. See the log above."
+
+      - name: Publish if anything changed
+        run: |
+          git add uk-tv-ads.txt uk-tv-dns.txt state.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lists"
+          git push
+
+      # Only after publishing, so a failed publish is retried in full
+      - uses: actions/cache/save@v6
+        with:
+          path: etags.json
+          key: etags-${{ hashFiles('etags.json') }}

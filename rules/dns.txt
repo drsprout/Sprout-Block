@@ -1,0 +1,7 @@
+! ===== ITVX =====
+! Advert decisions (tom, spike), the newer advert socket (vast), and advert video files (ar.prd, toots)
+||tom.itv.com^
+||spike.itv.com^
+||vast.prd.mp.itv.com^
+||ar.prd.content.itv.com^
+||toots-a.akamaihd.net^

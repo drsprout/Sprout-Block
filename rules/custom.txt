@@ -1,0 +1,16 @@
+! ===== ITVX =====
+! Turn off the player's ad-blocker check (page config flag). Must stay together with the rule below.
+itv.com#%#//scriptlet('json-prune', 'props.config.features.enableAdBlockingDetection')
+! Catch-up: empty the list of ad breaks before the player reads it.
+! The player needs ContentBreaks to exist, so this removes the entries and not the list.
+itv.com#%#//scriptlet('json-prune', 'Playlist.ContentBreaks.[-].TimeCode')
+! Adverts shown when you pause
+itv.com#%#//scriptlet('json-prune', 'Playlist.Video.PauseAd Playlist.PauseAd')
+! Sponsor logos in the site header
+||toots-a.akamaihd.net/priority/*.png$image,domain=itv.com
+! Do NOT block tom.itv.com or toots-a.akamaihd.net outright: failed adverts are what trigger error 06-01.
+
+! ===== Channel 4 =====
+! Homepage sponsor strips
+channel4.com##.advert-sponsorship-top
+channel4.com##.advert-sponsorship-bottom

@@ -1,0 +1,75 @@
+! Title: UK TV Ads (ITVX, Channel 4, 5, STV, U and more)
+! Description: Blocks adverts on UK streaming sites. Keep the AdGuard Base filter on as well.
+! Version: 20261230121002
+! TimeUpdated: 2026-12-30T12:10:02.790Z
+! Expires: 1 hour
+! ITVX player checked: 1.40.2
+!
+! ===== ITVX =====
+! Turn off the player's ad-blocker check (page config flag). Must stay together with the rule below.
+itv.com#%#//scriptlet('json-prune', 'props.config.features.enableAdBlockingDetection')
+! Catch-up: empty the list of ad breaks before the player reads it.
+! The player needs ContentBreaks to exist, so this removes the entries and not the list.
+itv.com#%#//scriptlet('json-prune', 'Playlist.ContentBreaks.[-].TimeCode')
+! Adverts shown when you pause
+itv.com#%#//scriptlet('json-prune', 'Playlist.Video.PauseAd Playlist.PauseAd')
+! Sponsor logos in the site header
+||toots-a.akamaihd.net/priority/*.png$image,domain=itv.com
+! Do NOT block tom.itv.com or toots-a.akamaihd.net outright: failed adverts are what trigger error 06-01.
+
+! ===== Channel 4 =====
+! Homepage sponsor strips
+channel4.com##.advert-sponsorship-top
+channel4.com##.advert-sponsorship-bottom
+
+! ===== From AdGuard Base filter (GPL-3.0, github.com/AdguardTeam/AdguardFilters) =====
+||tom.itv.com/itv/tserver/random=$xmlhttprequest,redirect=noopvast-4.0
+@@||itv.com/itv/tserver/$~third-party,badfilter
+@@||itv.com/itv/tserver/*size=*/*/viewid=$badfilter
+@@||spike.itv.com/itv/lserver/tserver/random=$xmlhttprequest
+@@||itv.com/itv/tserver/*size=*/*/viewid=
+u.co.uk#%#//scriptlet('prevent-fetch', 'v.fwmrm.net')
+channel5.com#%#//scriptlet('prevent-element-src-loading', 'script', 'imasdk.googleapis.com/pal/sdkloader/pal.js')
+||imasdk.googleapis.com/pal/sdkloader/pal.js$script,redirect=noopjs,domain=channel5.com
+@@||v.fwmrm.net/ad/g/1$domain=uktvplay.uktv.co.uk|uktvplay.co.uk
+uktvplay.co.uk,uktvplay.uktv.co.uk#%#//scriptlet('prevent-fetch', 'v.fwmrm.net')
+uktvplay.co.uk,uktvplay.uktv.co.uk#%#//scriptlet('prevent-xhr', 'v.fwmrm.net')
+uktvplay.co.uk,uktvplay.uktv.co.uk#%#//scriptlet("set-constant", "FW_plugin.prototype._adPlayer", "noopFunc")
+channel4.com#%#//scriptlet('json-prune', 'adverts')
+channel4.com#%#//scriptlet('prevent-xhr', 'v.fwmrm.net/ad/')
+channel4.com#%#//scriptlet('prevent-element-src-loading', 'script', 'v.fwmrm.net/ad/')
+@@||v.fwmrm.net/ad/p/1?$domain=channel4.com
+@@/crossdomain.xml$domain=channel4.com
+@@||ak.http.anno.channel4.com^$domain=channel4.com
+@@||cf.http.anno.channel4.com^$domain=channel4.com
+||ar.prd.content.itv.com/media/$domain=itv.com
+channel4.com###freewheelContainer
+channel4.com###adPauseContainer
+||cdn.http.anno.channel4.com/m/*/*.mp4$media,domain=uktvplay.uktv.co.uk|uktvplay.co.uk
+news.sky.com##div[data-ad-format="leaderboard"]
+itv.com##.seek-bar__ad
+news.sky.com#$?#.sdc-site-au { remove: true; }
+news.sky.com##.sdc-site-layout-sticky-region__ghost[data-format="leaderboard"]
+||toots-a.akamaihd.net/priority/*.mp4$redirect=noopmp4-1s,media,xmlhttprequest,domain=itv.com
+channel4.com##.advertsLeaderboard
+channel4.com##body > a.page-bgLink[target="_blank"]
+channel4.com##.slice__list > .block--mpuContainer > .block--mpu
+||spike.itv.com/itv/tserver/size=*/viewid=
+||brightcovecdn.com/playback/*/*?ad_config_id=$removeparam=ad_config_id,xmlhttprequest,domain=tvnz.co.nz|roosterteeth.com|nhl.com|9now.com.au|video.telequebec.tv|player.stv.tv
+||brightcove.com/playback/*/*?ad_config_id$removeparam=ad_config_id,xmlhttprequest,domain=tvnz.co.nz|roosterteeth.com|nhl.com|9now.com.au|video.telequebec.tv|player.stv.tv
+news.sky.com##.sdc-article-body > .sdc-site-layout-sticky-region[data-format="floated-mpu"]
+@@||magni.itv.com/playlist/$stealth=ip
+@@||userservice-api.channel5.com^$stealth=3p-auth
+@@||channel4.com^$stealth
+||cdn.http.anno.channel4.com/m/1/$media,domain=uktvplay.co.uk
+channel4.com###c4ad-Top
+news.sky.com,skysports.com,trueachievements.com,truesteamachievements.com,truetrophies.com###mpu-1
+news.sky.com##.mpu-1
+news.stv.tv##.stv-article-gam-slot
+news.sky.com##.ui-advert
+news.sky.com##[data-format="leaderboard"]
+news.sky.com##[data-role="ad-label"]
+news.sky.com##.ui-box:has(.ui-advert)
+@@||itv.com/itv/hserver/*/site=itv/$xmlhttprequest
+@@||itv.com/itv/tserver/$~third-party
+@@||v.fwmrm.net/ad/p/1?$domain=cc.com|channel5.com|cmt.com|eonline.com|foodnetwork.com|nbcnews.com|ncaa.com|player.theplatform.com|simpsonsworld.com|today.com

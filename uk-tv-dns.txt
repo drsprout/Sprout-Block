@@ -1,0 +1,23 @@
+! Title: UK TV Ads - DNS (ITVX, Channel 4, 5, U, Sky)
+! Description: Advert servers of UK streaming services, for AdGuard Home.
+! TimeUpdated: 2026-12-30T12:15:52.800Z
+! Expires: 1 hour
+!
+! ===== ITVX =====
+! Advert decisions (tom, spike), the newer advert socket (vast), and advert video files (ar.prd, toots)
+||tom.itv.com^
+||spike.itv.com^
+||vast.prd.mp.itv.com^
+||ar.prd.content.itv.com^
+||toots-a.akamaihd.net^
+
+! ===== From HaGeZi Ultimate (GPL-3.0, github.com/hagezi/dns-blocklists) =====
+||adproxy.uktvapi.co.uk^
+||ads.channel4.com^
+||ads.itv.com^
+||c5ads.ott.skymedia.co.uk^
+||cdn.http.anno.channel4.com^
+||cdn.http.anno.test.channel4.com^
+||cdn.ss.anno.channel4.com^
+||cf.http.anno.channel4.com^
+||skyads.ott.skymedia.co.uk^
