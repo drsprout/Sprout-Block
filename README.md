@@ -1,6 +1,6 @@
 # UK TV ad lists
 
-Blocks adverts on ITVX and other UK streaming services. GitHub checks for changes about every 5 minutes.
+Blocks adverts on ITVX and other UK streaming services. GitHub checks for changes automatically, usually a few times a day. Its timer is not exact, so updates can take several hours.
 
 | List | Use it with | What it does |
 |---|---|---|
